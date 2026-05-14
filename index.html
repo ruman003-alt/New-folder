@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theatre - Live Bakery & Cafe</title>
+    <!-- Importing a fancy font for the 'Theatre' feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-bg: #121212;
+            --card-bg: #1E1E1E;
+            --text-light: #F5F5F5;
+            --text-gray: #B0B0B0;
+            --accent-red: #800020; /* Burgundy */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--text-light);
+            font-size: 1rem;
+            display: block;
+            letter-spacing: 4px;
+            margin-top: -5px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a:hover {
+            color: var(--primary-gold);
+        }
+
+        .btn-reserve {
+            border: 1px solid var(--primary-gold);
+            padding: 0.5rem 1.5rem;
+            color: var(--primary-gold);
+            border-radius: 2px;
+        }
+
+        .btn-reserve:hover {
+            background-color: var(--primary-gold);
+            color: var(--dark-bg);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .cta-btn {
+            background-color: var(--primary-gold);
+            color: var(--dark-bg);
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 2px;
+        }
+
+        .cta-btn:hover {
+            background-color: #fff;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 5rem 10%;
+            text-align: center;
+            background-color: var(--card-bg);
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .about p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-gold);
+            margin: 10px auto 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-category {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .menu-category:hover {
+            border-color: var(--primary-gold);
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: var(--primary-gold);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #444;
+            padding-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.2rem;
+            align-items: baseline;
+        }
+
+        .item-name h4 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            font-family: 'Lato', sans-serif;
+            font-weight: 700;
+        }
+
+        .item-desc {
+            font-size: 0.85rem;
+            color: var(--text-gray);
+            margin-top: 2px;
+            display: block;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--primary-gold);
+            min-width: 60px;
+            text-align: right;
+        }
+
+        /* --- Gallery --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: brightness(0.8);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery img:hover {
+            filter: brightness(1);
+            transform: scale(1.02);
+            z-index: 2;
+        }
+
+        /* --- Info & Footer --- */
+        .info-section {
+            background-color: #000;
+            padding: 4rem 5%;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .info-box p {
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            background-color: var(--dark-bg);
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #333;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">THEATRE <span>Live Bakery & Cafe</span></div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#contact" class="btn-reserve">Book Table</a>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Taste The Art</h1>
+        <p>Where culinary performance meets the aroma of freshly baked perfection. Experience the finest live bakery in town.</p>
+        <a href="#menu" class="cta-btn">View Full Menu</a>
+    </section>
+
+    <section class="about">
+        <h2>The Story</h2>
+        <p>At Theatre, we believe that baking is a performance. Our open-live kitchen allows you to witness the magic as our chefs craft artisan breads, pastries, and gourmet dishes. Step into an ambiance designed for comfort, creativity, and conversation.</p>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">Our Menu</h2>
+        
+        <div class="menu-grid">
+            <!-- Bakery Column -->
+            <div class="menu-category">
+                <h3 class="category-title">Live Bakery</h3>
+                
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Chocolate Croissant</h4>
+                        <span class="item-desc">Buttery pastry with dark chocolate filling</span>
+                    </div>
+                    <span class="item-price">550</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Almond Biscotti</h4>
+                        <span class="item-desc">Crunchy Italian almond cookies (per pc)</span>
+                    </div>
+                    <span class="item-price">250</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Red Velvet Slice</h4>
+                        <span class="item-desc">Classic moist cake with cream cheese frosting</span>
+                    </div>
+                    <span class="item-price">850</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Artisan Sourdough</h4>
+                        <span class="item-desc">Freshly baked loaf (served with butter)</span>
+                    </div>
+                    <span class="item-price">700</span>
+                </div>
+            </div>
+
+            <!-- Main Course Column -->
+            <div class="menu-category">
+                <h3 class="category-title">Main Course</h3>
+                
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Chicken Alfredo Pasta</h4>
+                        <span class="item-desc">Creamy white sauce with grilled chicken</span>
+                    </div>
+                    <span class="item-price">1,450</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Theatre Special Burger</h4>
+                        <span class="item-desc">Double patty, caramelized onions, secret sauce</span>
+                    </div>
+                    <span class="item-price">1,200</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Grilled Steak</h4>
+                        <span class="item-desc">Tender beef steak with mashed potatoes</span>
+                    </div>
+                    <span class="item-price">2,200</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Chicken Ceaser Salad</h4>
+                        <span class="item-desc">Crisp romaine, parmesan, croutons</span>
+                    </div>
+                    <span class="item-price">950</span>
+                </div>
+            </div>
+
+            <!-- Beverages Column -->
+            <div class="menu-category">
+                <h3 class="category-title">Coffee & Drinks</h3>
+                
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Espresso</h4>
+                        <span class="item-desc">Single shot pure arabica</span>
+                    </div>
+                    <span class="item-price">350</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Caramel Macchiato</h4>
+                        <span class="item-desc">Espresso, vanilla, milk, caramel drizzle</span>
+                    </div>
+                    <span class="item-price">650</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Iced Spanish Latte</h4>
+                        <span class="item-desc">Chilled milk, espresso, condensed milk</span>
+                    </div>
+                    <span class="item-price">700</span>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-name">
+                        <h4>Mint Mojito</h4>
+                        <span class="item-desc">Fresh mint, lime, soda</span>
+                    </div>
+                    <span class="item-price">550</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Coffee Art">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" alt="Bakery">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Interior">
+        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80" alt="Pancakes">
+    </section>
+
+    <section id="contact" class="info-section">
+        <div class="info-box">
+            <h3>Location</h3>
+            <p>Main Boulevard, Gulberg III</p>
+            <p>Lahore, Pakistan</p>
+        </div>
+        <div class="info-box">
+            <h3>Hours</h3>
+            <p>Mon - Thu: 12 PM - 12 AM</p>
+            <p>Fri - Sun: 11 AM - 1 AM</p>
+        </div>
+        <div class="info-box">
+            <h3>Contact</h3>
+            <p>+92 300 1234567</p>
+            <p>info@theatrecafe.com</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Theatre - Live Bakery & Cafe. All Rights Reserved.</p>
+        <p style="margin-top: 5px; opacity: 0.5;">Designed for Showcase Purposes</p>
+    </footer>
+
+</body>
+</html>
